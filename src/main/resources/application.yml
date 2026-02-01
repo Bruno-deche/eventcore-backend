@@ -1,0 +1,49 @@
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-binding-errors: always
+    include-stacktrace: always   # OK solo in locale
+    # include-stacktrace: never  # ✅ consigliato in consegna
+
+spring:
+  mvc:
+    throw-exception-if-no-handler-found: true
+
+  web:
+    resources:
+      add-mappings: false
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/eventcore
+    username: postgres
+    password: postgres123!
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  sql:
+    init:
+      mode: never
+
+jwt:
+  # minimo 32 caratteri per HS256
+  secret: "CHANGE_ME_TO_A_32+_CHAR_SECRET_KEY_123456"
+  expiration-minutes: 60
+  expiration-ms: 3600000   # 60 minuti
+
+stripe:
+  secret-key: ${STRIPE_SECRET_KEY}
+  webhook-secret: ${STRIPE_WEBHOOK_SECRET:}
+
+
+
+
+
